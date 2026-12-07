@@ -1,4 +1,4 @@
-import { Box, IconButton, Stack } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import { useI18n } from "@/libs/locale";
@@ -11,26 +11,8 @@ const LangThemeControls = () => {
   const { mode, toggle } = useThemeMode();
 
   return (
-    <Stack
-      sx={{
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: "8px",
-      }}
-    >
-      <Stack
-        role="group"
-        aria-label="Language"
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          border: `1px solid ${COLORS.line}`,
-          borderRadius: "10px",
-          overflow: "hidden",
-          backgroundColor: COLORS.surface,
-        }}
-      >
+    <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "2px" }}>
+      <Box role="group" aria-label="Language" sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
         {LOCALES.map((code) => {
           const active = locale === code;
           return (
@@ -41,42 +23,33 @@ const LangThemeControls = () => {
               onClick={() => setLocale(code)}
               aria-pressed={active}
               sx={{
-                height: 36,
-                px: { xs: "7px", md: "9px" },
+                height: 32,
+                px: "7px",
                 border: 0,
+                borderRadius: 0,
                 cursor: "pointer",
-                backgroundColor: active ? COLORS.inverse : "transparent",
-                color: active ? COLORS.inverseText : COLORS.body,
+                backgroundColor: "transparent",
+                color: active ? COLORS.ink : COLORS.muted,
+                borderBottom: active ? `1px solid ${COLORS.accent}` : "1px solid transparent",
                 fontFamily: FONT_FAMILY,
                 fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.04em",
+                fontWeight: 650,
+                letterSpacing: "0.06em",
               }}
             >
               {code.toUpperCase()}
             </Box>
           );
         })}
-      </Stack>
+      </Box>
       <IconButton
         aria-label={mode === "dark" ? m.themeLight : m.themeDark}
         onClick={toggle}
-        sx={{
-          width: 36,
-          height: 36,
-          color: COLORS.ink,
-          border: `1px solid ${COLORS.line}`,
-          borderRadius: "10px",
-          backgroundColor: COLORS.surface,
-        }}
+        sx={{ width: 32, height: 32, color: COLORS.ink }}
       >
-        {mode === "dark" ? (
-          <LightModeOutlinedIcon sx={{ fontSize: 18 }} />
-        ) : (
-          <DarkModeOutlinedIcon sx={{ fontSize: 18 }} />
-        )}
+        {mode === "dark" ? <LightModeOutlinedIcon sx={{ fontSize: 16 }} /> : <DarkModeOutlinedIcon sx={{ fontSize: 16 }} />}
       </IconButton>
-    </Stack>
+    </Box>
   );
 };
 

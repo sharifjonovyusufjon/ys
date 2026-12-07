@@ -4,37 +4,28 @@ import { COLORS, FONT_FAMILY } from "@/libs/ui";
 
 interface SectionHeadingProps {
   id?: string;
-  index: string;
+  index?: string;
   title: string;
   sx?: SxProps<Theme>;
 }
 
-const SectionHeading = ({ id, index, title, sx }: SectionHeadingProps) => (
+const SectionHeading = ({ id, title, sx }: SectionHeadingProps) => (
   <Box sx={sx}>
     <Typography
-      sx={{
-        m: 0,
-        mb: "10px",
-        fontFamily: FONT_FAMILY,
-        fontSize: "12px",
-        fontWeight: 600,
-        letterSpacing: "0.14em",
-        color: COLORS.muted,
-      }}
-    >
-      {index}
-    </Typography>
-    <Typography
       id={id}
-      component="h2"
+      component="h1"
       sx={{
         m: 0,
+        pb: "16px",
+        borderBottom: `1px solid ${COLORS.rule}`,
         fontFamily: FONT_FAMILY,
-        fontSize: { xs: "32px", md: "44px" },
-        fontWeight: 700,
-        letterSpacing: "-0.045em",
-        lineHeight: 1.12,
+        fontSize: { xs: "40px", md: "64px" },
+        fontWeight: 560,
+        letterSpacing: "-0.05em",
+        lineHeight: 1.05,
         color: COLORS.ink,
+        wordBreak: "keep-all",
+        overflowWrap: "break-word",
       }}
     >
       {title}

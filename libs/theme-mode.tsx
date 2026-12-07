@@ -18,7 +18,7 @@ const ThemeModeContext = createContext<ThemeModeValue | null>(null);
 const applyMode = (mode: Mode): void => {
   document.documentElement.dataset.theme = mode;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", mode === "dark" ? "#12110f" : "#f4f1eb");
+  if (meta) meta.setAttribute("content", mode === "dark" ? "#101010" : "#f7f6f3");
 };
 
 export function ThemeModeProvider({ children }: { children: ReactNode }) {
